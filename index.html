@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090610">
+  <title>ELKA — My Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="stars stars-a"></div>
+  <div class="stars stars-b"></div>
+  <div class="nebula nebula-one"></div>
+  <div class="nebula nebula-two"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <audio id="music" src="babydoll.mp3" preload="auto" loop></audio>
+
+  <main>
+    <section class="screen intro active" id="intro">
+      <div class="intro-orbit orbit-one"></div>
+      <div class="intro-orbit orbit-two"></div>
+      <div class="intro-core"><span>✦</span></div>
+      <p class="eyebrow reveal">A LITTLE UNIVERSE, JUST FOR YOU</p>
+      <h1 class="hero-title reveal delay-1">ELKA<span>.</span></h1>
+      <p class="intro-sub reveal delay-2">В бесконечности есть только одна,<br>которую я выбрал бы снова.</p>
+      <button class="enter-button reveal delay-3" id="enterButton">
+        <span>Открыть мою вселенную</span><i>↗</i>
+      </button>
+      <p class="hint reveal delay-3">включи звук и не спеши</p>
+      <div class="bottom-mark">E <b>✦</b> U</div>
+    </section>
+
+    <section class="screen story" id="story" aria-hidden="true">
+      <header class="topbar">
+        <div class="brand">E<span>✦</span>U</div>
+        <div class="playing"><span class="equalizer"><i></i><i></i><i></i><i></i></span> BABYDOLL · SLOWED + REVERB</div>
+      </header>
+
+      <div class="story-content">
+        <p class="eyebrow section-kicker">SOMEWHERE IN THE INFINITE</p>
+        <h2 class="section-title">Моя <em>вселенная</em></h2>
+        <div class="planet-scene">
+          <div class="planet-halo"></div>
+          <div class="planet"></div>
+          <div class="orbit-line"></div>
+          <span class="orbit-star star-one">✦</span>
+          <span class="orbit-star star-two">✧</span>
+          <span class="orbit-star star-three">✦</span>
+        </div>
+        <p class="story-line">Иногда среди бесконечности<br>находится кто-то <em>особенный.</em></p>
+        <button class="text-button" data-next="letter">У меня есть кое-что для тебя <span>↓</span></button>
+      </div>
+      <div class="page-count">01 <span>/</span> 03</div>
+    </section>
+
+    <section class="screen letter" id="letter" aria-hidden="true">
+      <div class="letter-wrap">
+        <p class="eyebrow">A MESSAGE FROM MY HEART</p>
+        <div class="small-star">✧</div>
+        <h2>Элька,</h2>
+        <div class="letter-text">
+          <p>Знаешь, среди бесконечного количества звёзд есть одна, которая для меня светит ярче всех.</p>
+          <p>И если бы мне пришлось выбирать среди миллионов звёзд, я бы снова и снова выбирал только тебя.</p>
+          <p>Ты стала для меня по-настоящему дорогим человеком. Человеком, которого хочется беречь, радовать, поддерживать и видеть счастливым.</p>
+          <p>Я не знаю, что приготовило нам будущее, но знаю одно: мне хочется встречать его рядом с тобой.</p>
+        </div>
+        <div class="signature">С теплом, <span>твой человек</span></div>
+        <button class="text-button" data-next="final">И это ещё не всё <span>↓</span></button>
+      </div>
+      <div class="page-count">02 <span>/</span> 03</div>
+    </section>
+
+    <section class="screen final" id="final" aria-hidden="true">
+      <div class="final-universe">
+        <div class="heart-glow"></div>
+        <svg class="heart" viewBox="0 0 220 200" aria-hidden="true">
+          <defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d7ff"/><stop offset=".48" stop-color="#b47bdf"/><stop offset="1" stop-color="#6540a0"/></linearGradient></defs>
+          <path d="M110 183 C88 163 20 116 20 63 C20 8 91 -4 110 43 C129 -4 200 8 200 63 C200 116 132 163 110 183Z" fill="none" stroke="url(#heartGrad)" stroke-width="2.2"/>
+          <path d="M110 171 C91 153 33 112 33 66 C33 27 82 17 110 59 C138 17 187 27 187 66 C187 112 129 153 110 171Z" fill="url(#heartGrad)" opacity=".12"/>
+        </svg>
+        <span class="floating f1">✦</span><span class="floating f2">✧</span><span class="floating f3">✦</span>
+      </div>
+      <p class="eyebrow">OUT OF ALL THE STARS</p>
+      <h2 class="final-title">Я выбираю <em>тебя.</em></h2>
+      <p class="final-copy">Мне не нужны миллионы звёзд,<br>когда в моей вселенной уже есть ты.</p>
+      <div class="final-name">ELKA <span>✦</span></div>
+      <button class="restart" id="restart">↺ Пройти эту историю ещё раз</button>
+      <div class="page-count">03 <span>/</span> 03</div>
+    </section>
+  </main>
+
+  <div class="music-note" id="musicNote">♪ <span>музыка играет</span></div>
+  <script src="script.js"></script>
+</body>
+</html>

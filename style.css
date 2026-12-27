@@ -1,0 +1,69 @@
+*{box-sizing:border-box} :root{--bg:#090610;--violet:#a879d2;--pale:#eadcf4;--muted:#a99caf}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#f5edf9;font-family:Manrope,Arial,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(80,42,111,.18),transparent 48%),linear-gradient(135deg,#090610,#100a19 55%,#08050d);z-index:0}
+.noise{position:fixed;inset:-50%;opacity:.035;z-index:8;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");animation:noiseMove .2s steps(2) infinite}
+@keyframes noiseMove{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.stars{position:fixed;inset:-10%;pointer-events:none;z-index:1;background-repeat:repeat;background-size:370px 370px}
+.stars-a{opacity:.55;background-image:radial-gradient(1px 1px at 30px 50px,#fff,transparent),radial-gradient(1px 1px at 170px 110px,#d8baff,transparent),radial-gradient(1.5px 1.5px at 280px 250px,#fff,transparent),radial-gradient(1px 1px at 90px 300px,#c7a4e8,transparent);animation:drift 90s linear infinite}
+.stars-b{opacity:.28;background-size:520px 520px;background-image:radial-gradient(2px 2px at 80px 120px,#fff,transparent),radial-gradient(1px 1px at 360px 320px,#d8baff,transparent),radial-gradient(1px 1px at 220px 440px,#fff,transparent);animation:drift 140s linear infinite reverse}
+@keyframes drift{to{transform:translate3d(-120px,80px,0)}}
+.nebula{position:fixed;width:55vw;height:55vw;filter:blur(65px);border-radius:50%;pointer-events:none;z-index:1;opacity:.17}
+.nebula-one{background:#5d2789;top:-30%;left:-20%;animation:breathe 15s ease-in-out infinite alternate}.nebula-two{background:#372b82;right:-25%;bottom:-38%;animation:breathe 18s ease-in-out infinite alternate-reverse}
+@keyframes breathe{to{transform:scale(1.25) translate(6%,5%);opacity:.27}}
+.cursor-glow{position:fixed;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(173,116,218,.10),transparent 68%);pointer-events:none;z-index:2;transform:translate(-50%,-50%)}
+main{position:relative;z-index:3;height:100svh}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.99);transition:opacity 1s ease,transform 1s ease,visibility 1s}
+.screen.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.intro{overflow:hidden}
+.intro-orbit{position:absolute;width:min(70vw,520px);aspect-ratio:1;border:1px solid rgba(205,166,234,.11);border-radius:50%;transform:rotate(-25deg) scaleY(.42)}
+.orbit-one{animation:orbit 32s linear infinite}.orbit-two{width:min(88vw,660px);transform:rotate(45deg) scaleY(.25);border-color:rgba(205,166,234,.07);animation:orbit 48s linear infinite reverse}
+@keyframes orbit{to{rotate:360deg}}
+.intro-core{position:absolute;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8b8ed,#6f4595 35%,#1c1028 70%);box-shadow:0 0 70px #8757b455,0 0 150px #7845a533;display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.intro-core span{font-size:25px;color:#fff3ff;text-shadow:0 0 20px white}
+@keyframes float{50%{transform:translateY(-12px)}}
+.eyebrow{font-size:9px;letter-spacing:.34em;color:#bba8c7;text-transform:uppercase;font-weight:500}
+.intro .eyebrow{position:absolute;top:20%;margin:0}
+.hero-title{font:300 clamp(70px,15vw,142px)/.9 "Cormorant Garamond",serif;letter-spacing:.19em;margin:0 0 18px 0;position:relative;text-indent:.19em;text-shadow:0 0 45px #b77cdb55}
+.hero-title span{color:#b98be0}
+.intro-sub{font:300 clamp(15px,2.4vw,20px)/1.8 "Cormorant Garamond",serif;color:#d5c7df;margin:0 0 34px;position:relative}
+.enter-button{position:relative;display:flex;align-items:center;gap:30px;border:1px solid rgba(213,180,236,.48);background:rgba(25,15,35,.45);color:#f5eafb;padding:15px 19px 15px 23px;font:500 10px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px);transition:.35s}
+.enter-button:hover{background:rgba(124,77,157,.24);box-shadow:0 0 35px #a46bc833;border-color:#e3c8f5;transform:translateY(-3px)}
+.enter-button i{font-style:normal;font-size:17px;color:#cda8e8}
+.hint{position:absolute;bottom:14%;font-size:9px;letter-spacing:.18em;color:#81738b;text-transform:uppercase}
+.bottom-mark{position:absolute;bottom:30px;font:300 13px "Cormorant Garamond",serif;letter-spacing:.3em;color:#b8a5c6}.bottom-mark b{color:#b88cdb;font-weight:400}
+.reveal{animation:reveal 1.2s both}.delay-1{animation-delay:.3s}.delay-2{animation-delay:.6s}.delay-3{animation-delay:.9s}
+@keyframes reveal{from{opacity:0;transform:translateY(15px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.topbar{position:absolute;top:28px;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center}
+.brand{font:400 18px "Cormorant Garamond",serif;letter-spacing:.2em}.brand span{color:#c79ae8;font-size:12px;margin:0 5px}
+.playing{font-size:8px;letter-spacing:.16em;color:#9d8da8;display:flex;align-items:center;gap:10px}
+.equalizer{height:14px;display:flex;align-items:center;gap:2px}.equalizer i{display:block;width:2px;height:5px;background:#c49add;animation:eq .8s ease-in-out infinite alternate}.equalizer i:nth-child(2){animation-delay:.2s}.equalizer i:nth-child(3){animation-delay:.4s}.equalizer i:nth-child(4){animation-delay:.1s}
+@keyframes eq{to{height:13px;opacity:.5}}
+.story-content{width:min(680px,100%);margin-top:15px}.section-kicker{margin-bottom:16px}
+.section-title{font:300 clamp(42px,8vw,76px)/1 "Cormorant Garamond",serif;margin:0}.section-title em,.story-line em,.final-title em{font-style:italic;color:#c59be2}
+.planet-scene{height:220px;position:relative;display:grid;place-items:center;margin:0 auto 4px;width:min(450px,90vw)}
+.planet{width:126px;height:126px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#e1c4f1 0,#9e70be 13%,#57316f 40%,#1a1027 72%);box-shadow:inset -15px -10px 30px #08040d,0 0 35px #a86bcd55,0 0 95px #854ab544;position:relative;z-index:2}
+.planet:after{content:"";position:absolute;inset:12px -25px;border:1px solid #d6b5e7aa;border-radius:50%;transform:rotate(-23deg) scaleY(.34)}
+.planet-halo{position:absolute;width:210px;height:210px;border:1px solid #b68bd322;border-radius:50%;box-shadow:0 0 55px #9d69bb18}
+.orbit-line{position:absolute;width:260px;height:70px;border:1px solid #c69be64d;border-radius:50%;transform:rotate(-17deg)}
+.orbit-star{position:absolute;color:#f1ddff;text-shadow:0 0 15px #d5a6f7;animation:twinkle 2.5s infinite alternate}.star-one{top:35px;left:22%}.star-two{right:18%;top:60px;animation-delay:.8s}.star-three{bottom:28px;right:27%;animation-delay:1.3s}
+@keyframes twinkle{to{opacity:.3;transform:scale(.65)}}
+.story-line{font:300 clamp(19px,3vw,25px)/1.6 "Cormorant Garamond",serif;color:#d5c8df;margin:2px 0 28px}
+.text-button{border:0;background:none;color:#c9afd9;font:400 10px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:12px;transition:.3s}.text-button span{display:inline-block;margin-left:15px;font-size:16px;transition:.3s}.text-button:hover{color:#fff}.text-button:hover span{transform:translateY(4px)}
+.page-count{position:absolute;bottom:28px;font:300 11px "Cormorant Garamond",serif;letter-spacing:.2em;color:#c8b4d4}.page-count span{color:#71627b;margin:0 7px}
+.letter-wrap{width:min(600px,100%);max-height:78svh;overflow:auto;scrollbar-width:thin;scrollbar-color:#624778 transparent;padding:20px 8px}
+.letter-wrap .eyebrow{margin-bottom:16px}.small-star{color:#c89be7;font-size:22px;text-shadow:0 0 20px #c18ce9}
+.letter h2{font:300 clamp(43px,7vw,65px) "Cormorant Garamond",serif;margin:6px 0 18px}
+.letter-text{font:300 clamp(16px,2.4vw,20px)/1.7 "Cormorant Garamond",serif;color:#d9cddd;text-align:left}
+.letter-text p{margin:0 0 13px}.signature{font:300 16px "Cormorant Garamond",serif;color:#9e8ca9;text-align:right;margin:24px 5px 18px}.signature span{color:#d8b6eb;font-style:italic}
+.letter .text-button{margin-top:0}
+.final-universe{width:220px;height:180px;position:relative;display:grid;place-items:center;margin-bottom:8px}
+.heart{width:170px;position:relative;z-index:2;filter:drop-shadow(0 0 18px #bb83e6aa);animation:heartBeat 3.2s ease-in-out infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.heart-glow{position:absolute;width:170px;height:140px;border-radius:50%;background:#9d5dc8;filter:blur(55px);opacity:.2}
+.floating{position:absolute;color:#e7cfff;text-shadow:0 0 16px #d4a5f5;animation:float 4s ease-in-out infinite}.f1{top:10px;left:8px}.f2{right:5px;top:45px;animation-delay:1s}.f3{bottom:0;left:25px;animation-delay:2s}
+.final-title{font:300 clamp(40px,8vw,72px)/1.1 "Cormorant Garamond",serif;margin:5px 0 14px}.final-copy{font:300 18px/1.7 "Cormorant Garamond",serif;color:#d5c7df;margin:0}
+.final-name{font:300 13px Manrope,sans-serif;letter-spacing:.42em;margin-top:30px;color:#cbb3dc}.final-name span{color:#b888dc;margin-left:6px}
+.restart{margin-top:28px;background:none;border:0;color:#887795;font:400 9px Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}.restart:hover{color:#e6d2f2}
+.music-note{position:fixed;z-index:10;bottom:18px;right:22px;color:#cba6e4;font-size:16px;opacity:0;transition:opacity .6s;display:flex;align-items:center;gap:8px;text-shadow:0 0 15px #a56ccf}.music-note.visible{opacity:.8}.music-note span{font:400 8px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a995b4}
+@media(max-width:600px){.intro .eyebrow{top:17%;font-size:8px}.hint{bottom:12%}.topbar{top:20px}.playing{font-size:7px;letter-spacing:.08em}.planet-scene{height:190px}.planet{width:112px;height:112px}.letter-wrap{max-height:75svh}.letter-text{line-height:1.55}.final-universe{height:155px}.heart{width:145px}.music-note{bottom:12px;right:14px}.page-count{bottom:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
